@@ -12,7 +12,8 @@ on before deploying pipelines.
 |---|---|---|
 | `register_schema.py` | CLI | `register`, `list`, `delete` schema commands against Schema Registry |
 | `table_cleanup.py` | CLI | Flink table inventory and selective cleanup |
-| `drop_tables_manifest.py` | Library | Builds a table-drop manifest from a deployment manifest |
+| `drop_tables_manifest.py` | Library | Builds a table-drop manifest from a topic inventory |
+| `kafka_client.py` | Library | Pure-library facade over `cm_lib` — stable import surface for topic listing helpers |
 | `cm_lib/kafka_cluster_admin.py` | Library | Confluent Kafka AdminClient helpers (topic listing, metadata) |
 | `cm_lib/kafka_avro_producer.py` | Library | |
 
@@ -25,7 +26,7 @@ on before deploying pipelines.
 
 ## Key Conventions
 
-- All CLIs use [Typer](https://typer.tiangolo.com/); invoke with `uv run <entry-point>`
+- Both CLIs use `argparse` (sub-commands: `list`/`drop`, `register`/`list`/`delete`/`debug-refs`); invoke with `uv run <entry-point>`
 - `kafka_client.py` is a pure library — no CLI surface; import it from other modules
 - Credentials are always read from environment variables; never hardcode them
 - Tests live in `tests/`; run with `uv run pytest tools/kafka/`
@@ -33,7 +34,7 @@ on before deploying pipelines.
 ## Success Checks
 
 ```bash
-uv run register-schema --help
-uv run table-cleanup --help
+uv run flink-sql-register --help
+uv run flink-sql-cleanup --help
 uv run pytest tools/kafka/ -q
 ```

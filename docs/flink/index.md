@@ -40,6 +40,23 @@ uv run flink-sql-deploy --sql-dir ./my-pipeline undeploy --group facts
 uv run flink-sql-deploy --sql-dir ./my-pipeline undeploy --group sources --no-drop-tables
 ```
 
+### Drop tables
+
+Be sure to define groups in the deploy_manifest.json
+```json
+  "drop_tables": {
+        "drop_qx": [ {
+            "table": "qx_fct_data",
+            "materialized": false
+            },
+        ]
+  }
+```
+
+```sh
+uv run flink-sql-deploy --sql-dir ./my-pipeline drop_tables --group drop_qx
+```
+
 ### List groups in a manifest
 
 ```bash
