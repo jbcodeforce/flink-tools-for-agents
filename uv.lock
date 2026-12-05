@@ -679,6 +679,7 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "pyyaml" },
     { name = "requests" },
+    { name = "rich" },
     { name = "typer" },
 ]
 
@@ -693,7 +694,6 @@ all = [
     { name = "mkdocs" },
     { name = "mkdocs-material" },
     { name = "pytest" },
-    { name = "rich" },
     { name = "sqlalchemy" },
     { name = "sqlglot" },
 ]
@@ -703,7 +703,6 @@ dbt = [
     { name = "confluent-kafka" },
     { name = "dbt-confluent" },
     { name = "dbt-core" },
-    { name = "rich" },
     { name = "sqlalchemy" },
     { name = "sqlglot" },
 ]
@@ -738,7 +737,7 @@ requires-dist = [
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "requests", specifier = ">=2.32.0" },
-    { name = "rich", marker = "extra == 'dbt'", specifier = ">=13.7.0" },
+    { name = "rich", specifier = ">=13.7.0" },
     { name = "sqlalchemy", marker = "extra == 'dbt'", specifier = ">=2.0.0" },
     { name = "sqlglot", marker = "extra == 'dbt'", specifier = ">=25.0.0" },
     { name = "typer", specifier = ">=0.12.0" },

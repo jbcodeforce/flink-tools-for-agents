@@ -2,11 +2,11 @@
 
 ## Repository Overview
 
-This repository contains reusable CLI tools for managing Confluent Cloud Flink SQL projects,
+This repository contains reusable CLI tools for managing Streamhouse with Confluent Cloud projects, 
 deployments, dbt streaming model migrations, and Kafka/Schema Registry operations on Confluent Cloud.
 
 Each tool domain is packaged as a Python module under `tools/` and backed by a Bob/Claude agent
-skill under `skills/`, enabling AI agents to invoke the tools via shell commands.
+skill under `.agents/skills/`, enabling AI agents to invoke the tools via shell commands.
 
 This is **not** a learning or demo repository. All code here is meant to be stable, testable,
 and importable by other projects.
@@ -18,7 +18,7 @@ and importable by other projects.
 | `tools/flink/` | Flink SQL deploy & manifest tools | See [`tools/flink/AGENTS.md`](tools/flink/AGENTS.md) |
 | `tools/dbt/` | dbt streaming migration & project tools | See [`tools/dbt/AGENTS.md`](tools/dbt/AGENTS.md) |
 | `tools/kafka/` | Kafka & Schema Registry tools | See [`tools/kafka/AGENTS.md`](tools/kafka/AGENTS.md) |
-| `skills/` | Bob/Claude skill definitions (SKILL.md) | Keep in sync with CLI interfaces |
+| `.agents/skills/` | IBM Bob, Claude, Pi, Codex,... skill definitions (SKILL.md) | Keep in sync with CLI interfaces |
 | `docs/` | MkDocs user-facing documentation | Keep in sync with CLI changes |
 
 > **Narrowing context:** When working within a single domain, read only that domain's `AGENTS.md`.
@@ -31,11 +31,12 @@ and importable by other projects.
 2. **dbt streaming** — dbt-confluent materialization, streaming tables, shift-left patterns
 3. **Kafka & Schema Registry** — Confluent Kafka Python client, Avro/JSON schema management
 4. **Python tooling** — Typer CLIs, Pydantic models, uv package management
-5. **Documentation** — MkDocs Material, skill authoring
+5. **Build agent skills** - markdown files for agents instructions
+6. **Documentation** — MkDocs Material, skill authoring
 
 ### Primary Agent Tasks
 - **Code maintenance:** Keep all CLI tools functional and up-to-date with dependency changes
-- **Skill maintenance:** Keep `skills/*/SKILL.md` files accurate and complete
+- **Skill maintenance:** Keep `.agents/skills/*/SKILL.md` files accurate and complete
 - **Test coverage:** Ensure every CLI command has at least one test
 - **Documentation sync:** Ensure `docs/` reflects current CLI interfaces
 - **Dependency updates:** Review and apply package updates; never pin to EOL versions

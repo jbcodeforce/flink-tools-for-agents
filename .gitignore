@@ -44,3 +44,7 @@ logs/
 
 # Flink deploy tools: local per-machine ledger of successfully deployed statements
 .deploy_state.json
+
+# Streamhouse project metadata (project-local, never committed)
+.streamhouse/
+.bob/plans

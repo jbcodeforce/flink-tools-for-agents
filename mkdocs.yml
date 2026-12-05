@@ -5,6 +5,8 @@ copyright: Copyright &copy; 2024 - 2026 Jerome Boyer
 
 nav:
   - Home: index.md
+  - Setup:
+    - Project Setup: setup/index.md
   - Methodology:
     - Day-to-day with the agents: methodology/index.md
     - Day-to-day DE methodology: https://jbcodeforce.github.io/flink-studies/methodology/data_eng_101/
@@ -46,7 +48,11 @@ theme:
     - content.code.annotate
     - content.tooltips
     - content.tabs.link
-extra_css: ["extra.css"]
+extra_css:
+  - stylesheets/landing.css
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/landing.js
 markdown_extensions:
   - admonition
   - pymdownx.blocks.caption

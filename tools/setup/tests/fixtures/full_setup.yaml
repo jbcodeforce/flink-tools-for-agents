@@ -1,0 +1,7 @@
+# Full setup fixture — all required fields populated.
+# Used by test_setup_cli_integration.py
+project_name: test-project
+confluent_org_id: org-abc123
+cloud_provider: AWS
+cloud_region: us-east-1
+cc_sa_env_mgr: sa-xyz789

@@ -1,0 +1,1 @@
+omlx serve --port 7999 --model Inkling-2-Mini-oQ4e-mtp

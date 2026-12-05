@@ -1,9 +1,21 @@
 # [flink-tools-for-agents](https://jbcodeforce.github.io/flink-tools-for-agents)
 
-Reusable CLI tools and Bob/Claude agent skills for managing Confluent Cloud Flink projects, SQL statements, dbt confluent projects, and Kafka on Confluent Cloud.
+Reusable CLI tools and Bob/Claude agent skills for managing Streamhouse projects: SQL statements, dbt confluent projects, Confluent Cloud resources. This is a human and agent first support.
 
 
-## Installation
+## Get Started with Your Harness
+
+Give your coding agent this prompt:
+
+```sh
+Help me set up my streamhouse project.
+
+Clone https://jbcodeforce.github.io/flink-tools-for-agents into a folder called flink-tools-for-agents, cd in, and run the setup-project skill (in .agents/skills/).
+```
+
+Already cloned the repo? Ask your coding agent to run the `/setup-project` skill.
+
+## Installation for Human
 
 * Requires Python ≥ 3.12 and [uv](https://docs.astral.sh/uv/).
 * Work from repository-root folder
