@@ -1,6 +1,5 @@
 # dbt Migration Tools
 
-
 Tools to convert Flink SQL DML statements into dbt streaming models, scaffold shift-left dbt projects,
 and generate dbt YAML from SQL files or Confluent Schema Registry schemas.
 

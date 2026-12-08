@@ -45,15 +45,18 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
-    - content.code.annotate
+    - content.code.annotation
     - content.tooltips
     - content.tabs.link
 extra_css:
+  - stylesheets/carbon.css
   - stylesheets/landing.css
   - stylesheets/extra.css
 extra_javascript:
   - javascripts/landing.js
 markdown_extensions:
+  - abbr
+  - md_in_html
   - admonition
   - pymdownx.blocks.caption
   - pymdownx.highlight:
@@ -61,6 +64,8 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.snippets
   - pymdownx.caret
+  - pymdownx.keys
+  - pymdownx.tilde
   - pymdownx.superfences
   - pymdownx.details
   - pymdownx.tabbed:
@@ -71,7 +76,7 @@ markdown_extensions:
 
 plugins:
   - search
-
+  - mkdocstrings
 docs_dir: docs
 site_dir: site
 extra:
