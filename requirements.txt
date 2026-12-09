@@ -1,0 +1,6 @@
+mkdocs-material
+mkdocs-minify-plugin
+mkdocs
+mkdocstrings
+pymdown-extensions
+mkdocs-table-reader-plugin

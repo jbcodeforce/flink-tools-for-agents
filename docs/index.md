@@ -2,6 +2,7 @@
 
 ???- info "Version"
     Update 12/07/2026: work on intro. Add streamhouse project setup.
+    
 This repository contains tools and skills for Agents and CLI commands for human to help working with Streamhouse projects. The reusable CLI tools and Bob/Claude agent skills supports:
 
 * Creating streamhouse projects, 
