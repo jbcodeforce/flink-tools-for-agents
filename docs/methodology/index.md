@@ -4,11 +4,11 @@ As introduced in the [methodology chapter](https://jbcodeforce.github.io/flink-s
 
 This chapter is structured by use cases, and the other descriptions in this documentation may go deeper in the command references.
 
-The acronymes used are:
+The terms used are:
 
-| Acronym/Term | Definition |
+| Term | Definition |
 | ---- | ----- |
-| **DSP** | Data Streaming Project. Groups Kafka, schema registry, Flink processing and Tableflow | 
+| **Streamhouse project** | Groups Kafka, schema registry, Flink processing and Tableflow. Formerly called DSP (Data Streaming Project). | 
 
 ## Components Involved
 
@@ -19,7 +19,7 @@ A Confluent Cloud Data Streaming Processing project includes the following compo
 * Some are managed by Site Reliability Engineers using infrastructure as code.
 * Most of the streaming logic implementations is done using Flink, and other queries mechanisms
 
-## Create a DSP Project
+## Create a Streamhouse Project
 
 * Create a project directory:
     ```sh

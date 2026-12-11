@@ -18,7 +18,8 @@ and importable by other projects.
 | `tools/flink/` | Flink SQL deploy & manifest tools | See [`tools/flink/AGENTS.md`](tools/flink/AGENTS.md) |
 | `tools/dbt/` | dbt streaming migration & project tools | See [`tools/dbt/AGENTS.md`](tools/dbt/AGENTS.md) |
 | `tools/kafka/` | Kafka & Schema Registry tools | See [`tools/kafka/AGENTS.md`](tools/kafka/AGENTS.md) |
-| `.agents/skills/` | IBM Bob, Claude, Pi, Codex,... skill definitions (SKILL.md) | Keep in sync with CLI interfaces |
+| `tools/setup/` | Streamhouse project setup & prerequisite checks | See [`tools/setup/AGENTS.md`](tools/setup/AGENTS.md) |
+| `skills/` | IBM Bob, Claude, Pi, Codex,... skill definitions (SKILL.md) | Keep in sync with CLI interfaces |
 | `docs/` | MkDocs user-facing documentation | Keep in sync with CLI changes |
 
 > **Narrowing context:** When working within a single domain, read only that domain's `AGENTS.md`.
@@ -53,6 +54,6 @@ and importable by other projects.
 
 ## Success Metrics
 - All entry points callable with `--help` after `uv sync --extra all`
-- `uv run pytest` passes across all three domain test suites
+- `uv run pytest` passes across all four domain test suites
 - `uv run mkdocs build --strict` completes with no warnings
 - Each skill has working examples verified against the installed CLIs
