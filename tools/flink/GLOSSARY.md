@@ -4,6 +4,9 @@ Deploys and tears down Flink SQL on Confluent Cloud, driven by a manifest that o
 
 ## Language
 
+**Pipeline**:
+A set of interdependent **Statement**s that together deliver one streaming data workflow.
+
 **Statement**:
 A single Flink SQL command submitted to Confluent Cloud, either a one-shot command or a continuously running one.
 _Avoid_: Job, query

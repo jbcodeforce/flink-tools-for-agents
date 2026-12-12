@@ -1,0 +1,3 @@
+# Scaffold Streamhouse projects as siblings of the tool repo
+
+setup-cli scaffolds each Streamhouse project as a sibling of the `flink-tools-for-agents/` checkout rather than inside it, so one repo serves many projects and the tool repo stays a shared, project-independent toolset while each project carries its own docs, IaC, `.gitignore` and `.env` (tools/setup/project_config.py:185; tools/setup/AGENTS.md, "Project Folder Convention"; enforced by tools/setup/tests/test_project_config.py:35). The alternative — creating projects inside the repo — would mix generated artifacts with the reusable tools, which the repo's own conventions exclude.

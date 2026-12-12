@@ -43,7 +43,7 @@ Consumes `deploy_manifest.json` produced by `tools/flink/manifest/` — see
 
 - Deploy/undeploy statement groups via `deploy_flink_statements.py` (`--sql-dir <dir> deploy|undeploy|drop-tables|groups --group <name|all>`, `deploy` also takes `--rerun`)
 - Run diagnostic bounded queries via `run_snapshot_query.py` (`--table` or `--sql`, `--columns`, `--where`, `--output text|json`)
-- Run diagnostic continuous queries via `run_streaming_query.py` (`--table` or `--sql`, `--max-rows`, `--output`)
+- Run diagnostic streaming queries via `run_streaming_query.py` (`--table` or `--sql`, `--max-rows`, `--output`)
 - Keep `flink_deploy.py`'s `confluent_sql` wrappers in sync with Confluent SQL REST API / driver changes
 - Keep `statement_lifecycle.py`'s phase constants (`SUCCESS_PHASES`) in sync with any new Flink statement terminal states
 - When changing manifest fields consumed here (`groups`, `deploy_all`, `undeploy_all`, `drop_tables`), coordinate with `tools/flink/manifest/`

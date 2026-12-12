@@ -1,0 +1,3 @@
+# Keep deploy state in a local ledger instead of trusting the cluster
+
+Deploy is made idempotent by recording each successfully deployed statement (name, SQL content hash, Confluent Cloud target) in a local `.deploy_state.json` sidecar under the SQL directory, and skipping re-deploys of unchanged statements (tools/flink/cc_deploy/deploy_state.py:1; tools/flink/cc_deploy/flink_deploy.py:217). The ledger is explicitly not a source of truth — undeploy forgets entries and nothing is assumed about what is actually running in the cluster (tools/flink/cc_deploy/deploy_state.py:13) — and local state is refreshed by rerunning with `--rerun`, the accepted recovery path for drift.

@@ -57,3 +57,17 @@ and importable by other projects.
 - `uv run pytest` passes across all four domain test suites
 - `uv run mkdocs build --strict` completes with no warnings
 - Each skill has working examples verified against the installed CLIs
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues (`gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Multi-context: see `DOMAIN_MAP.md` and `docs/agents/domain.md`.

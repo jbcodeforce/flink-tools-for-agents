@@ -1,0 +1,3 @@
+# Parse Flink SQL with sqlglot's generic dialect
+
+The dbt domain parses dbt SQL and SELECT statements with sqlglot's generic dialect — sqlglot has no Flink dialect — rather than maintaining a Flink-specific parser, and layers regex-based Flink DML/DDL extraction (tools/dbt/flink_dbt_migrate/flink_sql_processor.py) on top for the parts the generic parser does not cover (tools/dbt/sql_parser.py:105; tools/dbt/model_resolver.py:264). The trade-off is robust parsing of standard SQL (CTEs, joins, expressions) at the cost of Flink-specific syntax fidelity. This is a provisional state: the intent is an in-repo sqlglot extension for Flink, still under review — if it lands, this ADR is superseded.
