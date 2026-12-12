@@ -14,7 +14,7 @@ from confluent_kafka.schema_registry.error import SchemaRegistryError
 from pydantic import BaseModel
 
 from tools.flink.cc_deploy.deploy_flink_statements import load_dotenv_file
-from tools.dbt.schema_registry_helpers import (
+from tools.schema_registry import (
     SchemaFetcher,
     is_debezium_envelope,
     render_model_yaml,

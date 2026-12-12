@@ -95,7 +95,7 @@ from jsonschema import validate
 from pydantic import BaseModel
 from pydantic_core import PydanticUndefined, to_jsonable_python
 
-from .schema_registry import (
+from .sr_management import (
     create_schema_registry_client,
     value_subject_name,
     is_subject_not_found,

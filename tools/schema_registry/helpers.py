@@ -1,26 +1,23 @@
-"""
-Reusable Schema Registry helpers: fetch schemas and convert them to dbt YAML.
+"""Shared Schema Registry helpers: fetch schemas, convert them to columns, render YAML.
 
-Shared by any script in the repo that needs to inspect Confluent Schema Registry
-subjects and produce dbt column definitions.
+The single canonical implementation for every domain in ``tools/`` — domain CLIs
+import from here and must not carry local copies.
 
 Three independent layers (each importable on its own):
 
-1. ``SchemaFetcher``   — thin auth wrapper around SchemaRegistryClient
+1. ``SchemaFetcher``     — thin auth wrapper around SchemaRegistryClient
 2. ``schema_to_columns`` — pure function: schema dict → list[ColumnSpec]
 3. ``render_sources_yaml`` / ``render_model_yaml`` — pure YAML renderers
 
 ``schema_to_columns`` auto-detects a Debezium CDC envelope (a schema with
 ``before``/``after``/``op`` fields) and builds columns from the ``after``
 record instead of the envelope itself, since ``after`` — not the envelope —
-is the real table's row shape. Nested records/arrays inside it are resolved
-recursively into Flink ``row<...>``/``array<...>`` type strings rather than
-collapsing to a plain string, so a nested struct still produces a usable,
-hierarchical column type. Use :func:`is_debezium_envelope` to detect this
-case separately (e.g. to log a note about which schema was actually used).
+is the real row shape. Nested records/arrays inside it are resolved
+recursively into hierarchical ``row<...>``/``array<...>`` type strings rather
+than collapsing to a plain string. Use :func:`is_debezium_envelope` to detect
+this case separately (e.g. to log a note about which schema was used).
 
-Environment variables (same names used by ``tools.kafka.register_schema``, plus the
-legacy aliases this module originally shipped with):
+Credentials are always resolved from environment variables, never hardcoded:
 
 - ``SCHEMA_REGISTRY_ENDPOINT`` / ``SCHEMA_REGISTRY_URL`` — registry URL
 - ``SCHEMA_REGISTRY_API_KEY`` / ``SCHEMA_REGISTRY_USER`` — basic-auth key
@@ -28,12 +25,12 @@ legacy aliases this module originally shipped with):
 
 Usage::
 
-    from tools.dbt.schema_registry_helpers import SchemaFetcher, schema_to_columns, render_sources_yaml
+    from tools.schema_registry import SchemaFetcher, schema_to_columns, render_sources_yaml
 
     fetcher = SchemaFetcher()                                    # reads env vars
     schema, schema_type = fetcher.fetch("raw_hosts-value")
     columns = schema_to_columns(schema, schema_type)
-    print(render_sources_yaml("raw_hosts", "j9r-kafka", columns))
+    print(render_sources_yaml("raw_hosts", "my-project", columns))
 """
 
 from __future__ import annotations
@@ -67,9 +64,8 @@ class SchemaFetcher:
       2. Environment variables, read at construction time (not import time) so
          a ``.env`` file loaded just before constructing this object is picked
          up: ``SCHEMA_REGISTRY_ENDPOINT``/``SCHEMA_REGISTRY_API_KEY``/
-         ``SCHEMA_REGISTRY_API_SECRET`` (same names as
-         ``tools.kafka.register_schema``), falling back to this module's
-         legacy ``SCHEMA_REGISTRY_URL``/``SCHEMA_REGISTRY_USER``/
+         ``SCHEMA_REGISTRY_API_SECRET``, falling back to the legacy
+         ``SCHEMA_REGISTRY_URL``/``SCHEMA_REGISTRY_USER``/
          ``SCHEMA_REGISTRY_PASSWORD`` aliases.
 
     Args:
@@ -418,14 +414,13 @@ def _avro_to_columns(schema: dict[str, Any]) -> list[ColumnSpec]:
 def render_sources_yaml(topic: str, schema_name: str, columns: list[ColumnSpec]) -> str:
     """Render a dbt ``sources:`` YAML block for a Kafka topic.
 
-    The output matches the shape of ``models/sources.yaml`` in the
-    airbnb_streaming dbt project (``contract.enforced: true``).
+    The rendered source declares ``contract.enforced: true``.
 
     Args:
         topic:       Kafka topic name — used for both the source ``name`` and
                      the ``tables[].name``.
         schema_name: Value placed in ``schema:`` (typically the Kafka cluster /
-                     environment identifier, e.g. ``j9r-kafka``).
+                     environment identifier).
         columns:     Column definitions as returned by :func:`schema_to_columns`.
 
     Returns:
@@ -455,8 +450,7 @@ def render_sources_yaml(topic: str, schema_name: str, columns: list[ColumnSpec])
 def render_model_yaml(model_name: str, columns: list[ColumnSpec]) -> str:
     """Render a dbt ``models:`` YAML block for a staging / source model.
 
-    The output matches the shape of ``src_hosts_models.yml`` in the
-    airbnb_streaming dbt project (``contract.enforced: false``).
+    The rendered model declares ``contract.enforced: false``.
 
     Args:
         model_name: dbt model name (e.g. ``src_hosts``).

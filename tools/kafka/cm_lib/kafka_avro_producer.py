@@ -30,7 +30,7 @@ from .config import (
     LOGGER
 )
 from .kafka_cluster_admin import ensure_topic_exists
-from .schema_registry import (
+from .sr_management import (
     create_schema_registry_client,
 )
 
