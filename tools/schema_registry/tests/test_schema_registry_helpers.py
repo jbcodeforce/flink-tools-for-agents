@@ -1,15 +1,14 @@
-"""Unit tests for tools.dbt.schema_registry_helpers.
+"""Unit tests for the shared tools.schema_registry module (the canonical suite).
 
-Also guards against the specific regression this module once had: it imported
-SCHEMA_REGISTRY_* constants from a ``cm_py_lib`` package that doesn't exist in
-this repo, which meant simply importing this module raised ImportError.
+The module under test is ``tools.schema_registry.helpers``; these tests are
+imported via its public interface, ``tools.schema_registry``.
 """
 
 from __future__ import annotations
 
 import pytest
 
-from tools.dbt.schema_registry_helpers import (
+from tools.schema_registry import (
     ColumnSpec,
     SchemaFetcher,
     is_debezium_envelope,

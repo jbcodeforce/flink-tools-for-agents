@@ -15,7 +15,13 @@ on before deploying pipelines.
 | `drop_tables_manifest.py` | Library | Builds a table-drop manifest from a topic inventory |
 | `kafka_client.py` | Library | Pure-library facade over `cm_lib` — stable import surface for topic listing helpers |
 | `cm_lib/kafka_cluster_admin.py` | Library | Confluent Kafka AdminClient helpers (topic listing, metadata) |
-| `cm_lib/kafka_avro_producer.py` | Library | |
+| `cm_lib/kafka_avro_producer.py` | Library | Avro record serialization and Schema Registry integration |
+| `cm_lib/kafka_json_producer.py` | Library | JSON record serialization, validation and Schema Registry integration |
+| `cm_lib/config.py` | Library | Env-var-derived Kafka/Schema Registry config helpers |
+| `cm_lib/sr_management.py` | Library | Schema Registry management helpers (client creation, subject lifecycle, error classification) |
+
+Schema conversion (schema dict → columns) and YAML rendering are shared across domains and live in
+the `tools/schema_registry` module — import from there; do not duplicate or re-implement them here.
 
 ## Agent Tasks
 

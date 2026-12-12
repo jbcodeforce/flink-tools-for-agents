@@ -30,7 +30,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from tools.dbt.schema_registry_helpers import render_model_yaml
+from tools.schema_registry import render_model_yaml
 from tools.dbt.sql_parser import parse_select
 from tools.dbt.model_resolver import ModelResolver, ColumnSpec, _extract_cte_alias_map
 from tools.dbt.type_inferrer import infer_type

@@ -67,7 +67,7 @@ include = ["tools*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths  = ["tools/flink/tests", "tools/dbt/tests", "tools/kafka/tests", "tools/setup/tests"]
+testpaths  = ["tools/flink/tests", "tools/dbt/tests", "tools/kafka/tests", "tools/schema_registry/tests", "tools/setup/tests"]
 
 [tool.ruff]
 line-length = 100
