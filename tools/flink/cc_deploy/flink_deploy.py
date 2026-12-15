@@ -58,7 +58,7 @@ def get_config() -> dict[str, str]:
         or os.environ.get("ENV_ID")
     )
     pool_id = os.environ.get("FLINK_COMPUTE_POOL_ID") or os.environ.get("CPOOLID")
-    database = os.environ.get("FLINK_DATABASE")
+    database = os.environ.get("FLINK_DATABASE_NAME") or os.environ.get("FLINK_DATABASE")
     cloud = os.environ.get("CLOUD_PROVIDER") or "aws"
     region = os.environ.get("CLOUD_REGION") or "us-west-2"
     endpoint = os.environ.get("FLINK_BASE_URL") or os.environ.get("FLINK_REST_ENDPOINT")
@@ -73,7 +73,7 @@ def get_config() -> dict[str, str]:
     if not pool_id:
         missing.append("FLINK_COMPUTE_POOL_ID")
     if not database:
-        missing.append("FLINK_DATABASE")
+        missing.append("FLINK_DATABASE_NAME")
 
     if missing:
         print("Missing required environment variables:", ", ".join(missing), file=sys.stderr)
@@ -85,7 +85,7 @@ def get_config() -> dict[str, str]:
         "ORGANIZATION_ID": org_id,
         "ENVIRONMENT_ID": env_id,
         "FLINK_COMPUTE_POOL_ID": pool_id,
-        "FLINK_DATABASE": database,
+        "FLINK_DATABASE_NAME": database,
         "CLOUD_PROVIDER": cloud,
         "CLOUD_REGION": region,
     }
@@ -110,7 +110,7 @@ def flink_connection(config: dict[str, str], *, user_agent: str = DEFAULT_USER_A
         "environment_id": config["ENVIRONMENT_ID"],
         "compute_pool_id": config["FLINK_COMPUTE_POOL_ID"],
         "organization_id": config["ORGANIZATION_ID"],
-        "database": config["FLINK_DATABASE"],
+        "database": config["FLINK_DATABASE_NAME"],
         "http_user_agent": user_agent,
     }
     if config.get("FLINK_REST_ENDPOINT"):

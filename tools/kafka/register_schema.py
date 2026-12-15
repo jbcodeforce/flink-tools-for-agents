@@ -147,15 +147,6 @@ def build_schema_manifest(
     }
 
 
-def manifest_to_json(manifest: dict[str, Any]) -> str:
-    return json.dumps(manifest, indent=2) + "\n"
-
-
-def write_schema_manifest(manifest: dict[str, Any], path: Path) -> Path:
-    path.write_text(manifest_to_json(manifest), encoding="utf-8")
-    return path
-
-
 def _entries_from_schemas_list(schemas: list[Any]) -> list[SchemaEntry]:
     entries: list[SchemaEntry] = []
     for item in schemas:
@@ -611,7 +602,6 @@ def cmd_list(args: argparse.Namespace) -> None:
         args.dry_run,
         "Edit the manifest (set delete: false or remove rows) before running delete.",
     )
-
 
 
 def cmd_delete(args: argparse.Namespace) -> None:

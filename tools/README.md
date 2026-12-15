@@ -54,11 +54,11 @@ uv run flink-sql-deploy --sql-dir ./my-pipeline undeploy
 uv run flink-sql-deploy --sql-dir ./my-pipeline undeploy --no-drop-tables
 
 # Drop tables listed in the manifest (no statement deletes)
-uv run flink-sql-deploy --sql-dir ./my-pipeline drop_tables
+uv run flink-sql-deploy --sql-dir ./my-pipeline drop-tables
 ```
 
 The `--sql-dir` must contain `deploy_manifest.json` (see `generate-manifest` below).
-`undeploy --group all` also drops tables unless `--no-drop-tables` is passed. `drop_tables`
+`undeploy --group all` also drops tables unless `--no-drop-tables` is passed. `drop-tables`
 drops only tables; with a dict-based `drop_tables` manifest it requires `--group <name>`.
 
 ---

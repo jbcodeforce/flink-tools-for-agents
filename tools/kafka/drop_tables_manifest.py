@@ -49,15 +49,6 @@ def build_manifest_from_topics(
     }
 
 
-def manifest_to_json(manifest: dict[str, Any]) -> str:
-    return json.dumps(manifest, indent=2) + "\n"
-
-
-def write_manifest(manifest: dict[str, Any], path: Path) -> Path:
-    path.write_text(manifest_to_json(manifest), encoding="utf-8")
-    return path
-
-
 def _entries_from_tables_list(tables: list[Any]) -> list[DropTableEntry]:
     entries: list[DropTableEntry] = []
     for item in tables:

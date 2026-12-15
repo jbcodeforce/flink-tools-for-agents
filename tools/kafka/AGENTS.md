@@ -12,6 +12,7 @@ on before deploying pipelines.
 |---|---|---|
 | `register_schema.py` | CLI | `register`, `list`, `delete` schema commands against Schema Registry |
 | `table_cleanup.py` | CLI | Flink table inventory and selective cleanup |
+| `manifest_flow.py` | Library | Shared `emit_manifest` flow (print, dry-run, write, guidance) used by both `list` commands; framework-agnostic |
 | `drop_tables_manifest.py` | Library | Builds a table-drop manifest from a topic inventory |
 | `kafka_client.py` | Library | Pure-library facade over `cm_lib` — stable import surface for topic listing helpers |
 | `cm_lib/kafka_cluster_admin.py` | Library | Confluent Kafka AdminClient helpers (topic listing, metadata) |

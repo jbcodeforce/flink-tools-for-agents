@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from tools.kafka.manifest_flow import emit_manifest
 from tools.kafka.register_schema import (
     SchemaEntry,
     avro_fqn_from_file,
@@ -18,7 +19,6 @@ from tools.kafka.register_schema import (
     parse_args,
     subject_from_payload,
     subjects_to_delete,
-    write_schema_manifest,
 )
 
 
@@ -126,7 +126,7 @@ def test_build_schema_manifest() -> None:
 def test_write_and_load_schema_manifest(tmp_path: Path) -> None:
     path = tmp_path / "schema-manifest.json"
     manifest = build_schema_manifest(["foo.Bar"], endpoint="http://localhost:8081")
-    write_schema_manifest(manifest, path)
+    emit_manifest(json.dumps(manifest, indent=2), path, dry_run=False, guidance="")
 
     entries, raw = load_schema_manifest(path)
     assert raw["schemas"][0]["subject"] == "foo.Bar"

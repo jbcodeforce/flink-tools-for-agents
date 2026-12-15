@@ -22,7 +22,7 @@ def emit_manifest(payload: str, output: Path, dry_run: bool, guidance: str) -> N
         return
 
     path = output.resolve()
-    path.write_text(payload.rstrip("\n") + "\n", encoding="utf-8")
+    path.write_text(payload + "\n", encoding="utf-8")
     print(payload)
     print(f"\nWrote {path}", file=sys.stderr)
     print(guidance, file=sys.stderr)
