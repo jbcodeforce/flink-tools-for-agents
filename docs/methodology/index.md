@@ -24,14 +24,14 @@ A Confluent Cloud Data Streaming Processing project includes the following compo
 
 * Create a project directory:
     ```sh
-    mkdir $HOME/dsp-project
-    cd $HOME/dsp-project
+    mkdir $HOME/streahouse-project
+    cd $HOME/streahouse-project
     git init
     ```
 * Start your harness CLI or IDE (IBM Bob). If you use an IDE, load the project in your workspace.
 * Execute a prompt in your agent harness or run a command:
 
-    | Agent prompt | using /dbt-project create a dbt project under current folder.  use data as a product structure |
+    | Agent prompt | using /setup-project create a streamhouse project under current folder.  use data as a product structure |
     | -----| ---- |
     | **Command** | `uv run sl-dbt init $HOME/dsp-project --type data-product --profile cc_flink`  | 
 

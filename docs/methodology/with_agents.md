@@ -16,6 +16,16 @@ This chapter is structured by use cases, by using skills and common prompts
 using /skills:setup-project create the foundation of streamhouse project in this folder. Use data as a product structure |
 ```
 
+The LLM responses will depend of the model used. The following are some extracts from local inference:
+
+```sh
+...
+The skill depends on the setup-cli tool (inside flink-tools-for-agents).
+... Let me first check the environment variables
+... The skill instructs to run uv run setup-cli --project <name>.
+
+```
+
 ## Define / update user's .dbt/profiles.yml
 
 The `.dbt/profiles.yml` is created when running `dbt init`. But it is possible to reuse connection definition without running this command each time. As an example the `profile.yml` include the ``cc_flink` connection as:

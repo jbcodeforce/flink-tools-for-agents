@@ -31,6 +31,7 @@ GITIGNORE_ENTRIES: tuple[str, ...] = (
     "IaC/**/*.tfstate",
     "IaC/**/*.tfstate.*",
     "IaC/**/terraform.tfvars",
+    "**/setup.yaml"
     ".DS_Store",
 )
 
