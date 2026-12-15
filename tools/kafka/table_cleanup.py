@@ -19,16 +19,16 @@ import os
 import sys
 from pathlib import Path
 
+from tools.flink.cc_deploy.deploy_flink_statements import load_dotenv_file
+from tools.flink.cc_deploy.flink_deploy import drop_tables_by_name, get_config
 from tools.kafka.drop_tables_manifest import (
     DEFAULT_MANIFEST_NAME,
     build_manifest_from_topics,
     load_manifest,
     tables_to_drop,
-    write_manifest,
 )
-from tools.flink.cc_deploy.deploy_flink_statements import load_dotenv_file
-from tools.flink.cc_deploy.flink_deploy import drop_tables_by_name, get_config
 from tools.kafka.kafka_client import list_topics
+from tools.kafka.manifest_flow import emit_manifest
 
 
 def parse_args() -> argparse.Namespace:
@@ -91,17 +91,11 @@ def cmd_list(args: argparse.Namespace) -> None:
     )
     payload = json.dumps(manifest, indent=2)
 
-    if args.dry_run:
-        print(payload)
-        print(f"\n(dry-run: not written to {args.output})", file=sys.stderr)
-        return
-
-    write_manifest(manifest, args.output.resolve())
-    print(payload)
-    print(f"\nWrote {args.output.resolve()}", file=sys.stderr)
-    print(
+    emit_manifest(
+        payload,
+        args.output,
+        args.dry_run,
         "Edit the manifest (set drop: false or remove rows) before running drop.",
-        file=sys.stderr,
     )
 
 

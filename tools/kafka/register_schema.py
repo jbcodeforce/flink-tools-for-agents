@@ -32,19 +32,18 @@ import argparse
 import json
 import os
 import sys
+import urllib.parse
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-import urllib.parse
-
 import requests
-
 from confluent_kafka.schema_registry import Schema, SchemaRegistryClient
 from confluent_kafka.schema_registry.error import SchemaRegistryError
 
 from tools.flink.cc_deploy.deploy_flink_statements import load_dotenv_file
+from tools.kafka.manifest_flow import emit_manifest
 
 SchemaType = Literal["AVRO", "JSON"]
 
@@ -606,18 +605,13 @@ def cmd_list(args: argparse.Namespace) -> None:
     manifest = build_schema_manifest(subjects, endpoint=endpoint)
     payload = json.dumps(manifest, indent=2)
 
-    if args.dry_run:
-        print(payload)
-        print(f"\n(dry-run: not written to {args.output})", file=sys.stderr)
-        return
-
-    write_schema_manifest(manifest, args.output.resolve())
-    print(payload)
-    print(f"\nWrote {args.output.resolve()}", file=sys.stderr)
-    print(
+    emit_manifest(
+        payload,
+        args.output,
+        args.dry_run,
         "Edit the manifest (set delete: false or remove rows) before running delete.",
-        file=sys.stderr,
     )
+
 
 
 def cmd_delete(args: argparse.Namespace) -> None:

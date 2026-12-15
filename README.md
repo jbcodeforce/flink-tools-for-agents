@@ -2,6 +2,33 @@
 
 Reusable CLI tools and Bob/Claude agent skills for managing Streamhouse projects: SQL statements, dbt confluent projects, Confluent Cloud resources. This is a human and agent first support.
 
+## Pre-requisites
+
+* Get uv
+* Be sure to have git client
+* Clone this repository
+    ```sh
+    git clone https://jbcodeforce.github.io/flink-tools-for-agents
+    ```
+* Get an AI harness like Claude, IBM Bob, PI, Codex,...
+* Link this project skills so they are known to your harness
+    ```sh
+    cd link-tools-for-agents
+    ./scripts/link-skills.sh ~/.claude/skills   # Claude Code
+    ./scripts/link-skills.sh ~/.bob/skills      # IBM Bob
+    ./scripts/link-skills.sh ~/.agents/skills   # PI
+    ```
+
+### Example of local environment for testing
+
+The following figure illustrates what is used for developing and testing the skills and tools using local LLM
+
+![](./docs/diagrams/dev_env.drawio.png)
+
+* The current LLM is: 
+* oMLX to serve model and manage k-v cache.
+* Simplest harness is pi.
+* Confluent Cloud account with API Key and Secret
 
 ## Get Started with Your Harness
 
@@ -10,7 +37,7 @@ Give your coding agent this prompt:
 ```sh
 Help me set up my streamhouse project.
 
-Clone https://jbcodeforce.github.io/flink-tools-for-agents into a folder called flink-tools-for-agents, cd in, and run the setup-project skill (in .agents/skills/).
+Clone https://jbcodeforce.github.io/flink-tools-for-agents into a folder called flink-tools-for-agents, cd in, and run the setup-project skill (in skills/).
 ```
 
 Already cloned the repo? Ask your coding agent to run the `/setup-project` skill.
@@ -41,19 +68,6 @@ Set `CONFLUENT_ENV_FILE=/path/to/.env` to point to a custom location, or place `
 
 Required variables per domain are documented in each skill's `SKILL.md` file.
 
-## Development
-
-```bash
-make install   # uv sync --extra all --extra dev
-make test      # uv run pytest
-make lint      # uv run ruff check .
-make docs      # uv run mkdocs serve
-```
-
-## Skills for Bob / Claude
-
-Install the skills by copying or symlinking the `skills/` directory into your `.bob/skills/` folder,
-or reference individual `SKILL.md` files from your Bob workspace configuration.
 
 ## License
 

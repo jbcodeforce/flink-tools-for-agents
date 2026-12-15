@@ -37,8 +37,10 @@ all = [
 ]
 dev = [
     "pytest>=8.0",
+    "ruff>=0.8",
     "mkdocs>=1.6.0",
     "mkdocs-material>=9.5.0",
+    "testcontainers[kafka]>=4.9",
 ]
 
 [project.scripts]

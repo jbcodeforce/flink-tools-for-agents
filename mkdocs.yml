@@ -5,11 +5,9 @@ copyright: Copyright &copy; 2024 - 2026 Jerome Boyer
 
 nav:
   - Home: index.md
-  - Setup:
-    - Project Setup: setup/index.md
   - Methodology:
-    - Day-to-day with the agents: methodology/index.md
-    - Day-to-day DE methodology: https://jbcodeforce.github.io/flink-studies/methodology/data_eng_101/
+    - Day-to-day with the agents: methodology/with_agents.md
+    - Day-to-day DE methodology: methodology/index.md
     - dbt summary: https://jbcodeforce.github.io/flink-studies/coding/dbt/#confluent-cloud-flink-specifics
   - Flink Deploy:
     - Overview: flink/index.md
@@ -18,8 +16,6 @@ nav:
     - Overview: dbt/index.md
   - Kafka & Schema Registry:
     - Overview: kafka/index.md
-  - Skills:
-    - Using Skills with Bob/Claude: skills/index.md
 
 theme:
   name: material

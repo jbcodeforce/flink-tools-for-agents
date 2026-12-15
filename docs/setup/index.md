@@ -1,4 +1,4 @@
-# setup-cli
+# setup-cli tool
 
 The `setup-cli` tool verifies all prerequisites for a Streamhouse project, scaffolds the project folder, and generates the Terraform configuration needed to provision Confluent Cloud resources.
 
@@ -50,10 +50,7 @@ uv run setup-cli --project <project-name> --non-interactive
 | Confluent Cloud API secret | `CONFLUENT_CLOUD_API_SECRET` |
 | Terraform | `terraform` binary must be on PATH |
 
-!!! warning "Pre-condition"
-    `CONFLUENT_CLOUD_API_KEY` and `CONFLUENT_CLOUD_API_SECRET` must be exported
-    **before** running `setup-cli`. The tool will exit immediately with code 1 if
-    they are missing.
+
 
 ## Answers file: `.streamhouse/setup.yaml`
 

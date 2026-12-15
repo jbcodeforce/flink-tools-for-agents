@@ -7,6 +7,7 @@
 # Examples:
 #   ./scripts/link-skills.sh ~/.claude/skills   # Claude Code
 #   ./scripts/link-skills.sh ~/.bob/skills      # IBM Bob
+#   ./scripts/link-skills.sh ~/.agents/skills   # PI
 #
 # Each skills/<name>/ directory is linked as <target-dir>/<name>.
 # Existing links are refreshed; conflicting real directories cause an error.

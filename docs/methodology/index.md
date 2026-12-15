@@ -1,6 +1,6 @@
-# Day to day activities for a Data Engineer with the AI agents
+# Day to day activities for a Data Engineer 
 
-As introduced in the [methodology chapter](https://jbcodeforce.github.io/flink-studies/methodology/data_eng_101/), the data engineers have a lot to address during the life of a data streaming processing project. This chapter maps those activities to the tools within this repository and the agent skills to potentially use within an AI harness.
+As introduced in the [methodology chapter](https://jbcodeforce.github.io/flink-studies/methodology/data_eng_101/), the data engineers have a lot to address during the life of a dstreamhouse project. This chapter maps those activities to the tools within this repository and the agent skills to potentially use within an AI harness.
 
 This chapter is structured by use cases, and the other descriptions in this documentation may go deeper in the command references.
 
@@ -14,9 +14,10 @@ The terms used are:
 
 A Confluent Cloud Data Streaming Processing project includes the following components:
 
+
 ![](./images/components.drawio.png)
 
-* Some are managed by Site Reliability Engineers using infrastructure as code.
+* Some components are managed by Site Reliability Engineers using infrastructure as code.
 * Most of the streaming logic implementations is done using Flink, and other queries mechanisms
 
 ## Create a Streamhouse Project

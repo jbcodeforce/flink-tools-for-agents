@@ -304,7 +304,7 @@ def drop_tables(
         return
     print("Dropping tables...")
     with flink_connection(config, user_agent=user_agent) as conn:
-        print(f"Will use: {conn.compute_pool_id}")
+        print(f"Will use: {config.get('FLINK_COMPUTE_POOL_ID')}")
         for ref in tables:
             statement_name = drop_statement_name_for_table(statement_prefix, ref.table)
             run_drop_table(conn, config, ref.table, statement_name, materialized=ref.materialized)

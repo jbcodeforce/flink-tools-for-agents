@@ -54,7 +54,7 @@ Be sure to define groups in the deploy_manifest.json
 ```
 
 ```sh
-uv run flink-sql-deploy --sql-dir ./my-pipeline drop_tables --group drop_qx
+uv run flink-sql-deploy --sql-dir ./my-pipeline drop-tables --group drop_qx
 ```
 
 ### List groups in a manifest
